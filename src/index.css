@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --color-cyber-black: #020205;
+        --color-cyber-blue: #00f0ff;
+        --color-cyber-purple: #9d4edd;
+        --color-cyber-pink: #ff003c;
+        --color-cyber-gray: #0d0d18;
+        --bg-primary: var(--color-cyber-black);
+        --text-primary: #ffffff;
+        --border-primary: rgba(255, 255, 255, 0.05);
+    }
+
+    [data-theme='light'] {
+        --color-cyber-black: #f0f0f5;
+        --color-cyber-gray: #ffffff;
+        --bg-primary: #f0f2f5;
+        --text-primary: #0a0a0f;
+        --border-primary: rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+        @apply transition-colors duration-500;
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        font-family: 'Inter', sans-serif;
+        overflow-x: hidden;
+    }
+
+    ::selection {
+        @apply bg-cyber-blue text-black;
+    }
+}
+
+.scanline {
+    width: 100%;
+    height: 100px;
+    z-index: 50;
+    background: linear-gradient(0deg,
+            rgba(0, 0, 0, 0) 0%,
+            rgba(0, 240, 255, 0.02) 50%,
+            rgba(0, 0, 0, 0) 100%);
+    opacity: 0.1;
+    position: fixed;
+    bottom: 100%;
+    left: 0;
+    pointer-events: none;
+    animation: scanline 10s linear infinite;
+}
+
+@keyframes scanline {
+    0% {
+        bottom: 100%;
+    }
+
+    100% {
+        bottom: -100px;
+    }
+}
+
+/* Custom Cyberpunk Styles */
+.glitch-text {
+    text-shadow: 2px 0 var(--color-cyber-pink), -2px 0 var(--color-cyber-blue);
+    position: relative;
+}
+
+.bg-grid {
+    background-size: 40px 40px;
+    background-image:
+        linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+}
+
+.glass-panel {
+    background: rgba(26, 26, 36, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 0.75rem;
+}
+
+.neon-border {
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.5), inset 0 0 10px rgba(0, 240, 255, 0.2);
+    border: 1px solid var(--color-cyber-blue);
+}
+
+.hover-neon {
+    transition: all 0.3s ease;
+}
+
+.hover-neon:hover {
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.8), inset 0 0 10px rgba(0, 240, 255, 0.4);
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.8);
+}
+
+/* Scanline animation */
+@keyframes scanline {
+    0% {
+        transform: translateY(-100%);
+    }
+
+    100% {
+        transform: translateY(100vh);
+    }
+}
+
+.animate-scanline {
+    animation: scanline 8s linear infinite;
+}
+
+/* Pulse glow */
+@keyframes pulseGlow {
+
+    0%,
+    100% {
+        opacity: 0.8;
+        filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.5));
+    }
+
+    50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 20px rgba(0, 240, 255, 0.9));
+    }
+}
+
+.animate-pulse-glow {
+    animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* Scroll progress bar */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-cyber-blue), var(--color-cyber-purple), var(--color-cyber-pink));
+    z-index: 9999;
+    transition: width 0.1s linear;
+}
